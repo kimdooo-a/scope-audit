@@ -40,9 +40,10 @@ $ scope-audit fixtures/sample_project --static
    | SA100 | medium | concern raised by the model review only (needs a human check) |
 
 4. **Model review (OpenMinion `Agent`)**: each flagged tool goes to one
-   OpenMinion agent turn with `output_type=str`. 원문을 정규화한 뒤
-   `ToolReview`로 검증한다(판정, 추천 선언, 설명, 근거 줄, 숨은 효과).
-   구현: [`judge.py`](src/scope_audit/judge.py)의 `parse_review`,
+   OpenMinion agent turn with `output_type=str`. The raw response is normalized,
+   then validated with `ToolReview` (verdict, suggested declaration, rationale,
+   evidence lines, hidden effects). Implementation: `parse_review` in
+   [`judge.py`](src/scope_audit/judge.py),
    `response_value`, `OpenMinionJudge.review`. The review
    handles what static analysis cannot - effects behind third-party clients,
    cross-module calls, or arguments that select a write.
@@ -99,8 +100,9 @@ The tests cover discovery, effect tracing through helpers, every rule, the
 patch writer, and reconciliation with a scripted reviewer. No provider or
 network access is needed.
 
-실모델·코퍼스 실측과 SDK 제약은 [Building Blocks Tested](docs/BUILDING_BLOCKS_TESTED.md)와
-[What We Learned](docs/WHAT_WE_LEARNED.md)에 기록한다.
+For real-model and corpus measurements and SDK limitations, see
+[Building Blocks Tested](docs/BUILDING_BLOCKS_TESTED.md) and
+[What We Learned](docs/WHAT_WE_LEARNED.md).
 
 ## Limits
 
