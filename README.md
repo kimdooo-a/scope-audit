@@ -17,6 +17,8 @@ $ scope-audit fixtures/sample_project --static
   - suggested: `@tool()`
 ```
 
+Demo (2:30): https://github.com/kimdooo-a/scope-audit/releases/download/v0.1.0/scope-audit-demo.mp4
+
 ## How it works
 
 1. **Discover** every OpenMinion tool in a project with `ast` (nothing is
@@ -86,7 +88,7 @@ Options: `--review flagged|all|none`, `--timeout SECONDS` (per tool turn),
 ### CI
 
 ```yaml
-- run: pip install scope-audit
+- run: pip install git+https://github.com/kimdooo-a/scope-audit@v0.1.0
 - run: scope-audit . --static --fail-on high
 ```
 
